@@ -3,12 +3,12 @@
       event-weighted mean relative bias of the MLE fitted risk  = 0 + O(lam^-2)
       event-weighted mean relative bias of Firth fitted risk    = K/(2 lam)
       => Firth overstates the expected event count by exactly K/2 events.
-(b) Builds the tables of Section 9 for the Kythera Labs commercial + Medicaid
+(b) Builds the tables of Section 8 for the Kythera Labs commercial + Medicaid
     mifepristone cohort (n = 275,638; 2017-2024). Inputs are the cohort
     quantities listed below. The payer contrast is implied by the
     payer-specific adverse-event rates; the age slope (0.18 per SD) and the
-    comorbidity log-odds (0.90) are the values stated in Section 9.1 and are
-    varied over a grid in the sensitivity analysis of Section 9.4.
+    comorbidity log-odds (0.90) are the values stated in Section 8.1 and are
+    varied over a grid in the sensitivity analysis of Section 8.4.
 
 Cohort aggregates used (cohort N = 275,638; 2017-2024):
   payer:      commercial 218,792 (79.38%)   Medicaid 56,846 (20.62%)

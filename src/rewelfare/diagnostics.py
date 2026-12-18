@@ -1,5 +1,5 @@
 """
-Numerical verification of Lemma 2 of Baser (2026) (the "trace
+Numerical verification of equation (2.6) of Baser (2026) (the "trace
 identity"): for a design matrix X and event probabilities p,
 
     sum_i p_i (1 - p_i) * x_i' I^{-1} x_i  =  K,

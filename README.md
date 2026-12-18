@@ -3,7 +3,7 @@
 Reference implementation and replication package for
 
 > Onur Baser (2026), "Welfare-calibrated estimation for rare events: Targeting, adoption,
-> and the limits of bias correction." Submitted to the Journal of Econometrics.
+> and the limits of bias correction."
 
 The paper introduces the welfare-calibrated penalized maximum likelihood
 (WCPML) estimator for rare-event logistic models and derives the
@@ -15,7 +15,7 @@ repository provides:
    estimators discussed in the paper (maximum likelihood, Firth, intercept-recalibrated Firth and welfare-calibrated) on a common Fisher-scoring backbone.
 2. The Monte Carlo, empirical, diagnostic, and figure scripts referenced
    in the Data and code availability statement.
-3. Numerical verification of the trace identity (Lemmas 1 and 4) and the
+3. Numerical verification of the trace identity (equation (2.6) and Proposition 1) and the
    second-order expansions used in Section 3.
 
 ## Contents
@@ -29,8 +29,9 @@ rare-event-welfare/
 │   └── diagnostics.py      check_trace_identity
 ├── scripts/
 │   ├── final_mc.py         Monte Carlo driver (Tables 1 to 3)
+│   ├── optimization_premium.py  calibration bias and optimization premium (Table 4)
 │   ├── theory_check.py     second-order bias verification
-│   ├── empirical.py        application to the claims cohort (Section 9)
+│   ├── empirical.py        application to the claims cohort (Section 8)
 │   ├── figures.py          regenerates Figures 1 to 3
 │   ├── diag.py             separation and diagnostic checks
 │   └── minority.py         subgroup analysis
@@ -96,7 +97,7 @@ reg   = regret_at(fit_c, X, tau_over_b, p_true)    # E[(d*-d_hat)(bp-tau)]
 ## Reproducing the paper
 
 Every table and figure can be regenerated from the driver scripts.
-The application in Section 9 of the paper takes the cohort inputs listed at
+The application in Section 8 of the paper takes the cohort inputs listed at
 the top of `scripts/empirical.py` (event counts for the eleven outcomes,
 payer mix, age and comorbidity distribution, and the three index slopes).
 The underlying Kythera Labs claims are licensed and are not distributed here.
@@ -109,11 +110,14 @@ python scripts/theory_check.py
 # Figures (writes into figures/):
 python scripts/figures.py
 
-# Intercept recalibration (Table 4):
+# Calibration bias and optimization premium (Table 4):
+python scripts/optimization_premium.py
+
+# Intercept recalibration (Table 5):
 python scripts/flic.py
 python scripts/flic_twocell_paired.py
 
-# Claims application and sensitivity (Tables 5 and 6, Section 9.4):
+# Claims application and sensitivity (Tables 6 and 7, Section 8.4):
 python scripts/empirical.py
 python scripts/sensitivity.py
 python scripts/diag.py
@@ -122,7 +126,7 @@ python scripts/minority.py
 
 ## Verifying the trace identity
 
-The trace identity behind Lemmas 1 and 4 of the paper is
+The trace identity behind equation (2.6) and Proposition 1 of the paper is
 
 $$ \sum_{i=1}^n w_i \, x_i' I^{-1} x_i \;=\; K, $$
 

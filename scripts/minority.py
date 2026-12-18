@@ -16,7 +16,7 @@ import numpy as np
 import final_mc as F
 
 N, PREV, LAM_T, REPS = 275_638, 0.0655, 224, 40_000
-SLOPE = 0.90   # comorbidity log-odds, same calibration value as Table 4
+SLOPE = 0.90   # comorbidity log-odds, same calibration value as Table 6
 
 X = np.array([[1.0, 0.0], [1.0, 1.0]])
 w = np.array([1 - PREV, PREV])

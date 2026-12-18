@@ -176,7 +176,7 @@ def experiment(lam_target, reps, n=N_COHORT, b2=(0.30, 0.60, 0.85),
         trMOmi=float(trM), half_trMOmi=float(0.5 * trM), W_star=float(W_star),
         beta=beta.tolist(),
         idxb_mc=A["idxb"].mean(0).tolist(), idxb_th=idxb_th.tolist(),
-        # Theorem 2: truncated-expansion check, weighted mean and OLS slope
+        # Theorem 1: truncated-expansion check, weighted mean and OLS slope
         exp_m_mean=float(w @ exp_m), b2_mle_th_mean=float(w @ b2_mle_th),
         exp_m_slope=float(np.polyfit(b2_mle_th, exp_m, 1)[0]),
         exp_f_mean=float(w @ exp_f), b2_fir_th_mean=float(w @ b2_fir_th),
@@ -186,10 +186,10 @@ def experiment(lam_target, reps, n=N_COHORT, b2=(0.30, 0.60, 0.85),
         pneg_fir_mc=float(w @ (rb_f < 0)),
         # Firth exact relative bias
         rb_f_mean=float(w @ rb_f), rb_w_mean=float(w @ A["rb_w"].mean(0)),
-        # Theorem 3
+        # Theorem 2
         lamreg_m=ms(lam * A["reg_m"] / tau), lamreg_f=ms(lam * A["reg_f"] / tau),
         lamreg_c=ms(lam * A["reg_c"] / tau),
-        # Theorem 4 (relative value bias, percent of W*)
+        # Theorem 4(i) (relative value bias, percent of W*)
         relval_m=ms(100 * (A["val_m"] - W_star) / W_star),
         relval_f=ms(100 * (A["val_f"] - W_star) / W_star),
         relval_w=ms(100 * (A["val_w"] - W_star) / W_star),

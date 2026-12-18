@@ -1,4 +1,4 @@
-"""Sensitivity of the transfusion targeting-regret entry (Table 5) to the
+"""Sensitivity of the transfusion targeting-regret entry (Table 6) to the
 calibration slopes: age slope in {0.10,0.18,0.30}, comorbidity log-odds in
 {0.50,0.90,1.30}."""
 import json

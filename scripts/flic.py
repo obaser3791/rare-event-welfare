@@ -9,7 +9,7 @@ q(x) < K.  In the binary design x = (1, z)' this is (1/pi - 2)/(2 lam) for the
 attribute group and (1/(1-pi) - 2)/(2 lam) for the complement.
 
 Part A: two-cell design calibrated to the transfusion row (lam = 224, K = 2).
-Part B: the K = 4 Monte Carlo design of Section 8 at lam = 224.
+Part B: the K = 4 Monte Carlo design of Section 7 at lam = 224.
 """
 import json, sys
 import numpy as np

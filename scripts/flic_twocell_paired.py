@@ -1,4 +1,4 @@
-"""Two-cell transfusion design (Table 6): paired differences against ML, which is
+"""Two-cell transfusion design (Table 5): paired differences against ML, which is
 exactly unbiased in a saturated design (E[y_c/n_c] = p_c), isolate estimator bias."""
 import json, numpy as np, final_mc as F
 from flic import flic_intercept, wcpml
